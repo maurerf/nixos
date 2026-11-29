@@ -5,7 +5,7 @@ description: Guide requested flake input updates through compatibility research,
 
 # Update flake
 
-Follow [repository rules](../../../CLAUDE.md) and read applicable
+Follow [repository rules](../../../AGENTS.md) and read applicable
 [decisions](../../../docs/decisions.md). Establish requested input and host scope.
 Do not update all inputs or deploy extra hosts by default; explain shared-input
 effects when scope cannot isolate them.

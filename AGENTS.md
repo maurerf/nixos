@@ -1,22 +1,21 @@
 # Repository rules
 
+The shared rules (worktrees, branches and PRs, review before push, shell use,
+times) are in home's `AGENTS.md`. This file holds only the nixos rules.
+
 Read the configuration and [knowledge](docs/README.md) relevant to the task;
 do not load the entire knowledge base or archive by default.
 
 - Keep reusable settings in `modules/`, host settings in `machines/` and
   `profiles/`, and Linux-only modules out of Darwin imports. Follow existing
   two-space Nix style; avoid unrelated formatting.
-- Preserve unrelated work. Use a feature branch and focused commits/PRs.
-  Never add credentials or private keys; preserve state versions unless an
-  intentional migration is requested and documented.
-- Agents share the primary checkout concurrently: do branch work in your own
-  `git worktree`; never switch the primary checkout's branch or commit there.
+- Preserve state versions unless an intentional migration is requested and
+  documented.
 - For Nix changes, read [architecture](docs/architecture.md), find the affected
   hosts through imports and make the smallest useful change. Validate them per
   [select checks](docs/deployment.md#select-checks) and report unavailable
   native platforms. A configuration edit never implies activation approval.
-- Use [/update-flake](.claude/skills/update-flake/SKILL.md) for input updates.
-  Documentation-only changes need link/content/diff checks, no builds.
+- Documentation-only changes need link/content/diff checks, no builds.
 - Update directly affected knowledge as part of completing a change; keep one
   canonical home per fact and link instead of copying. Nix is authoritative for
   declarations; knowledge owns context and procedures; skills own task
@@ -25,12 +24,42 @@ do not load the entire knowledge base or archive by default.
   meaningful decisions, failures and scoped waivers; never turn an old exception
   into standing approval. Ask when a material claim cannot be established, and
   do not inspect production merely to refresh documentation.
-- Keep planning and evidence proportional to actual risk. No PRD, stories,
-  separate validation document or command log is required by default. Summarize
-  checks in the PR; retain detailed evidence only when needed for recovery or
-  consequential decisions. Keep temporary tooling outside the repository.
+- No PRD, stories, separate validation document or command log is required by
+  default. Summarize checks in the PR; retain detailed evidence only when needed
+  for recovery or consequential decisions.
 - Follow [deployment approval and recovery boundaries](docs/deployment.md#deployment).
   Historical waivers grant no permission for future work.
+
+## Activation and the VPS
+
+Parallel sessions activate on the same machines, and every activation replaces
+the whole system with one commit's tree.
+
+- Before you give Felix an activation command for a workstation, `git fetch`
+  and compare the running `nixos-version --configuration-revision` with the
+  candidate. If `main` moved past the branch base, rebase on `main` (or merge
+  it), rebuild, and activate that commit. After a merge, check that the
+  machine runs `main`. An activation of a stale branch rolls back the work
+  that other sessions activated.
+- Before a VPS deploy, read `nixos-version --configuration-revision` and
+  compare `/run/current-system` with `/nix/var/nix/profiles/system`. A
+  `nixos-rebuild test` activation does not show in the selected profile. If
+  the active system is a branch commit, ask its owner through ListAgents and
+  SendMessage, and deploy a candidate that contains that commit. Check with a
+  unit-file store-path diff that the relevant service does not restart.
+- From `desktop-pc`, `ssh -o BatchMode=yes fdm@mail.maurerf.com` works, but
+  `sudo` on the VPS needs Felix's password. Without `sudo` you can read the
+  active and selected system paths, unit state, `mailq`, `free`, `df` and the
+  Fredy container's cgroup counters under
+  `/sys/fs/cgroup/machine.slice/libpod-*.scope`.
+- For root-only work (Fredy `podman logs`, `/root/fredy-backups`, any
+  activation), give Felix the command to run in a normal terminal and paste
+  back. The `!` prefix has no TTY, so `sudo` cannot prompt there. Say which
+  machine each command is for.
+- The VPS login shell is zsh: pipe multi-line scripts to `sh -s`, and quote
+  globs. Background samplers stop when the session ends, so keep them short.
+- VPS `ls` and journal output show CET/CEST. `podman logs --since …Z` and
+  Fredy's `debug_logs` use UTC.
 
 ## Agent skills
 
@@ -44,20 +73,10 @@ with native blocking. See [issue tracker](docs/agents/issue-tracker.md).
 Single-context; decisions go to `docs/decisions.md`, not `docs/adr/`. See
 [domain docs](docs/agents/domain.md).
 
-## Review before push
+## Review checklist
 
-Before the first push, run `/mattpocock-skills:code-review` against `main` (the
-full proposed PR diff). Its Standards axis uses this file, including the
-checklist below; its Spec axis uses the originating issue, so reference it in
-commit messages. The review only inspects: no edits, builds, deployments or
-commits by its agents. Record the reviewed base and candidate commit in the PR
-so later reuse has a basis. Resolve blocking findings and review corrections
-and their effects. Reuse review while relevant inputs remain unchanged; further changes or
-a changed base require review of affected material, not a mechanical repeat. If
-the review cannot complete, report it as incomplete and wait for it or for an
-explicit user decision to proceed.
-
-Review checklist (hard standards; Fowler smells are judgement calls on Nix):
+`/mattpocock-skills:code-review` judges its Standards axis against these hard
+standards (Fowler smells are judgement calls on Nix):
 
 - Every affected host was identified and validated per
   [select checks](docs/deployment.md#select-checks); missing native builds are
