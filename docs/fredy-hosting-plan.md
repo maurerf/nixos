@@ -236,7 +236,7 @@ VPS configuration with locked inputs, run the applicable flake checks and
 builders explicitly. Inspect the generated unit, port mapping, limits, data paths
 and nginx configuration. Verify the image separately as noted above.
 
-Run the review with the [review checklist](../AGENTS.md#review-checklist) against the
+Run `/mattpocock-skills:code-review` with the [review checklist](../AGENTS.md#review-checklist) against the
 full proposed diff before pushing, resolve blocking findings and review corrections.
 Use focused commits/PRs and summarize validation and limits there. No new PRD,
 command log or separate evidence document is needed unless an actual consequential

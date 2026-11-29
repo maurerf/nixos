@@ -20,7 +20,7 @@ Update requested pins (for example `nix flake update INPUT`); review direct/tran
 lock changes and follows relationships, explaining unavoidable changes. Make any
 needed compatibility fixes as scoped Nix changes, then run the
 [evaluations and native builds](../../../docs/deployment.md#select-checks) and the
-pre-push review. Tie review/build reuse to unchanged relevant inputs.
+`/mattpocock-skills:code-review` before push. Tie review/build reuse to unchanged relevant inputs.
 
 Prepare using [host procedures](../../../docs/deployment.md) and applicable
 [VPS recovery](../../../docs/vps-recovery.md). Record clean source commit, lock hash,
