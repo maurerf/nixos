@@ -22,6 +22,7 @@
     learn-t9a = {
       url = "git+https://github.com/maurerf/learn-t9a?ref=master";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home.follows = "home";
     };
   };
 
