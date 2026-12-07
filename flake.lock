@@ -122,16 +122,19 @@
     },
     "learn-t9a": {
       "inputs": {
+        "home": [
+          "home"
+        ],
         "nixpkgs": [
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1795110706,
-        "narHash": "sha256-+hqP1GoE1xDMvEwycc9Iyw2+V3yCTRHwx6i0TDG6Ico=",
+        "lastModified": 1796670290,
+        "narHash": "sha256-5eO6gEpGCwuH4Se0QpsVHX33o1rYo3yt1P0oEDBR/rs=",
         "ref": "master",
-        "rev": "1b894bfbcd3abff7e532fb422a15734772954c85",
-        "revCount": 23,
+        "rev": "f0297e989bb818d1255b7a11fe4c9a525b00d8da",
+        "revCount": 113,
         "type": "git",
         "url": "https://github.com/maurerf/learn-t9a"
       },

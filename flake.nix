@@ -15,13 +15,14 @@
       url = "gitlab:simple-nixos-mailserver/nixos-mailserver/nixos-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # Private repo: only its home-manager module is used, which registers the pinned Pocock skills (home ADR 0002).
+    # Private repo: its home-manager module registers the pinned Pocock skills (home ADR 0002); learn-t9a follows it.
     home.url = "git+https://github.com/maurerf/home?ref=main";
 
     # Private repo: locked with the operator's GitHub login, copied to the VPS with `nix flake archive` (docs/t9a-tutor.md).
     learn-t9a = {
       url = "git+https://github.com/maurerf/learn-t9a?ref=master";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home.follows = "home";
     };
   };
 
