@@ -78,6 +78,13 @@ with the real input.
    (`ssh -L 5179:127.0.0.1:5179 maurerf.com`, then `http://127.0.0.1:5179`), ideally
    before DNS points at the VPS. Everything except the login is behind it.
 
+## Updating the app
+
+Bump the input with `nix flake update learn-t9a`. The app's `content/` is not part of
+the package: if `git diff --stat <old> <new> -- content` in learn-t9a shows changes,
+copy it again with step 3 of the setup before or right after the activation. The
+schema migrates itself on start (`PRAGMA user_version`). Back up `t9a.sqlite` first.
+
 ## Checks after activation
 
 `curl -s https://t9a.maurerf.com/api/health` gives `{"ok":true}`;
