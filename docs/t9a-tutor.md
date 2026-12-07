@@ -80,10 +80,19 @@ with the real input.
 
 ## Updating the app
 
-Bump the input with `nix flake update learn-t9a`. The app's `content/` is not part of
-the package: if `git diff --stat <old> <new> -- content` in learn-t9a shows changes,
-copy it again with step 3 of the setup before or right after the activation. The
-schema migrates itself on start (`PRAGMA user_version`). Back up `t9a.sqlite` first.
+Bump the input with `nix flake update learn-t9a`, then copy the candidate to the VPS
+store as in [Source of the package](#source-of-the-package). The app's `content/` is
+not part of the package: if `git diff --stat <old> <new> -- content` in learn-t9a
+shows changes, copy it again with [step 3 of the setup](#one-time-setup) right after
+the activation. Do not copy it before: the running app may still need files that the
+copy deletes (the app at `1b894bf` loads its drill generators from `content/`). A
+rollback to an older generation needs that generation's `content/` copied again.
+
+The schema migrates itself on start (`PRAGMA user_version`), and an older generation
+cannot read a migrated database. If the schema changed, take a consistent copy before
+the activation (the database is in WAL mode, so use `sqlite3 … ".backup …"` as in
+[Job and setting edits](vps-recovery.md#job-and-setting-edits)). A rollback then needs
+that copy restored. The daily `backups/` are the fallback.
 
 ## Checks after activation
 
