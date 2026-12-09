@@ -16,6 +16,10 @@ infers the repository. Agent sandboxes must allow network access for `gh`.
 - **Comment**: `gh issue comment <n> --body "..."`.
 - **Labels**: `gh issue edit <n> --add-label "..."` / `--remove-label "..."`.
 - **Close**: `gh issue close <n>`.
+- **Claim** and **Release**: as in home's `docs/agents/issue-tracker.md`. An
+  Issue Run claims its issue with its first writes (assignee, label
+  `in-progress`, a comment with the branch and the worktree path) and releases
+  it by removing `in-progress`.
 
 Issues and pull requests share one number space: resolve a bare `#42` with
 `gh pr view 42`, falling back to `gh issue view 42`. External pull requests are
@@ -47,9 +51,7 @@ Used by `wayfinder`. The labels `wayfinder:map`, `wayfinder:research`,
 - **Frontier**: open sub-issues with no open blocker and no assignee, first in
   map order wins:
   `gh api --paginate repos/maurerf/nixos/issues/<map>/sub_issues --jq '.[] | select(.state == "open" and (.assignees | length) == 0 and .issue_dependencies_summary.blocked_by == 0) | "\(.number) \(.title)"'`.
-- **Claim**: `gh issue edit <n> --add-assignee @me`, the session's first write.
-  Every agent session acts as `maurerf`, so an assignee shows that a ticket
-  is taken, not which session took it.
+- **Claim**: see **Claim** under Conventions.
 - **Resolve**: post the answer as a resolution comment, `gh issue close <n>`,
   then add one line (linked name and gist) to the map's Decisions so far.
   When the map's Notes carry an execution override, the comment also links the
