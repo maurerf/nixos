@@ -88,6 +88,12 @@
     settings.default_session.command =
       "${pkgs.tuigreet}/bin/tuigreet --time --remember --asterisks --cmd niri-session";
   };
+
+  # Blank the text console, and so tuigreet, after 15 min without input, like
+  # swayidle in the Niri session. On the nvidia-drm console a blank turns the
+  # display off, so the monitor goes to standby; a key press wakes it.
+  # Takes effect after a reboot.
+  boot.kernelParams = [ "consoleblank=900" ];
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
   # Audio and Bluetooth: module defaults, no WirePlumber overrides.
