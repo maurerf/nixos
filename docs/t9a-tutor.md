@@ -60,7 +60,7 @@ with the real input.
    (`root:t9a-tutor 0750`) but does not start the service until
    `rules/text` exists there (`ConditionPathExists`), so the first start never seeds
    against empty content. Copy the learn-t9a `content/` directory (rules PDFs and
-   texts, the teach-era pages, the army list). From a learn-t9a checkout on the Mac:
+   texts, the army list and the flashcard deck). From a learn-t9a checkout on the Mac:
    ```sh
    rsync -a --delete content/ maurerf.com:/tmp/t9a-content/
    ssh maurerf.com 'sudo rsync -a --delete --chown=root:t9a-tutor --chmod=D750,F640 /tmp/t9a-content/ /srv/t9a-tutor/content/ && rm -rf /tmp/t9a-content'
@@ -85,7 +85,8 @@ store as in [Source of the package](#source-of-the-package). The app's `content/
 not part of the package: if `git diff --stat <old> <new> -- content` in learn-t9a
 shows changes, copy it again with [step 3 of the setup](#one-time-setup) right after
 the activation. Do not copy it before: the running app may still need files that the
-copy deletes (the app at `1b894bf` loads its drill generators from `content/`). A
+copy deletes (the app at `1b894bf` loads its drill generators from `content/`, and apps before
+learn-t9a#113 read the flashcard deck from `content/legacy/`). A
 rollback to an older generation needs that generation's `content/` copied again.
 
 The schema migrates itself on start (`PRAGMA user_version`), and an older generation
