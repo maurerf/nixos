@@ -89,9 +89,20 @@ copy deletes (the app at `1b894bf` loads its drill generators from `content/`, a
 learn-t9a#113 read the flashcard deck from `content/legacy/`). A
 rollback to an older generation needs that generation's `content/` copied again.
 
+When the rules version changes (for example 3.0 to 3.1, learn-t9a#18), change the
+order. Since learn-t9a `ba53001` the app compares the rules version in the
+content with the one stored in the database on each start, and on a change it
+rewrites the seeded items and resets or drops card state. A code rollback does
+not undo this. So stop the service, take the database copy below, copy
+`content/`, and only then activate: the new app then starts once, on the new
+content. Also copy the old `content/` to `/root` first, for the rollback. After
+the activation, render the page images again with force, because the old images
+have the same page count:
+`sudo -u t9a-tutor env T9A_CONTENT_DIR=/srv/t9a-tutor/content T9A_STATE_DIR=/var/lib/t9a-tutor t9a-render-pages -f`.
+
 The schema migrates itself on start (`PRAGMA user_version`), and an older generation
-cannot read a migrated database. If the schema changed, take a consistent copy before
-the activation (the database is in WAL mode, so use `sqlite3 … ".backup …"` as in
+cannot read a migrated database. If the schema or the rules version changed, take a
+consistent copy before the activation (the database is in WAL mode, so use `sqlite3 … ".backup …"` as in
 [Job and setting edits](vps-recovery.md#job-and-setting-edits)). A rollback then needs
 that copy restored. The daily `backups/` are the fallback.
 
