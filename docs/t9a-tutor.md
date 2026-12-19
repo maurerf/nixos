@@ -72,8 +72,9 @@ with the real input.
    mode 0600, with no `t9a.sqlite-wal`/`-shm` beside it. Without it the app seeds
    itself on first start (imported records and flashcard state, no later progress).
    Then `sudo systemctl start t9a-tutor`.
-5. Page images, as the service user:
-   `sudo -u t9a-tutor env T9A_CONTENT_DIR=/srv/t9a-tutor/content T9A_STATE_DIR=/var/lib/t9a-tutor t9a-render-pages`
+5. Page images, as the service user, from a directory it can read (`find` fails in
+   `/home/fdm`):
+   `cd / && sudo -u t9a-tutor env T9A_CONTENT_DIR=/srv/t9a-tutor/content T9A_STATE_DIR=/var/lib/t9a-tutor t9a-render-pages`
 6. Password: the first visitor sets it. Set it promptly through an SSH tunnel
    (`ssh -L 5179:127.0.0.1:5179 maurerf.com`, then `http://127.0.0.1:5179`), ideally
    before DNS points at the VPS. Everything except the login is behind it.
@@ -116,8 +117,9 @@ activation. For a new rules version, do these steps on the VPS:
 3. Copy the old content for the rollback, with the `TS` of step 2:
    `sudo cp -a /srv/t9a-tutor/content "/root/t9a-backups/content-$TS"`.
 4. Copy the new `content/` with [step 3 of the setup](#one-time-setup).
-5. Activate, then `sudo systemctl start t9a-tutor`. The new app starts once, on the
-   new content.
+5. Activate. The activation starts the stopped unit (seen on 2026-12-19); if it does
+   not, run `sudo systemctl start t9a-tutor`. The new app starts once, on the new
+   content. It resets only cards that have stored state.
 6. Render the page images again with `-f`: [step 5 of the setup](#one-time-setup)
    skips a book when its image count equals its PDF page count.
 
