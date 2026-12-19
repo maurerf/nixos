@@ -72,8 +72,9 @@ with the real input.
    mode 0600, with no `t9a.sqlite-wal`/`-shm` beside it. Without it the app seeds
    itself on first start (imported records and flashcard state, no later progress).
    Then `sudo systemctl start t9a-tutor`.
-5. Page images, as the service user:
-   `sudo -u t9a-tutor env T9A_CONTENT_DIR=/srv/t9a-tutor/content T9A_STATE_DIR=/var/lib/t9a-tutor t9a-render-pages`
+5. Page images, as the service user, from a directory it can read (`find` fails in
+   `/home/fdm`):
+   `cd / && sudo -u t9a-tutor env T9A_CONTENT_DIR=/srv/t9a-tutor/content T9A_STATE_DIR=/var/lib/t9a-tutor t9a-render-pages`
 6. Password: the first visitor sets it. Set it promptly through an SSH tunnel
    (`ssh -L 5179:127.0.0.1:5179 maurerf.com`, then `http://127.0.0.1:5179`), ideally
    before DNS points at the VPS. Everything except the login is behind it.
@@ -88,12 +89,42 @@ the activation. Do not copy it before: the running app may still need files that
 copy deletes (the app at `1b894bf` loads its drill generators from `content/`, and apps before
 learn-t9a#113 read the flashcard deck from `content/legacy/`). A
 rollback to an older generation needs that generation's `content/` copied again.
+For a new rules version, use the [order below](#new-rules-version-or-seed) instead.
 
 The schema migrates itself on start (`PRAGMA user_version`), and an older generation
-cannot read a migrated database. If the schema changed, take a consistent copy before
-the activation (the database is in WAL mode, so use `sqlite3 … ".backup …"` as in
-[Job and setting edits](vps-recovery.md#job-and-setting-edits)). A rollback then needs
-that copy restored. The daily `backups/` are the fallback.
+cannot read a migrated database. If the schema changed, take a consistent copy
+before the activation (the database is in WAL mode, so use `sqlite3 … ".backup …"`
+as in [Job and setting edits](vps-recovery.md#job-and-setting-edits)). A rollback
+then needs that copy restored. The daily `backups/` are the fallback.
+
+### New rules version or seed
+
+Since learn-t9a `ba53001`, the app checks two values on each start
+(`app/server/src/db/rules-change.ts`): the rules version, from the RB text file
+name in `content/rules/text`, and a hash of the seed in the package. The database
+keeps both in its `meta` table. If one of them changed, the app writes the seed
+into the seeded questions, teach-backs and topics, drops seeded items that the
+seed no longer has, and flags items to review. A new rules version also resets
+the Leitner box of changed cards and drops the state of removed cards. A code
+rollback does not undo these changes. The app logs one `rules … ->` line when
+it makes them.
+
+A seed change with the same rules version needs only a database copy before the
+activation. For a new rules version, do these steps on the VPS:
+
+1. Stop the service: `sudo systemctl stop t9a-tutor`.
+2. Take the database copy (`.backup`, as above) to `/root/t9a-backups/`.
+3. Copy the old content for the rollback, with the `TS` of step 2:
+   `sudo cp -a /srv/t9a-tutor/content "/root/t9a-backups/content-$TS"`.
+4. Copy the new `content/` with [step 3 of the setup](#one-time-setup).
+5. Activate. The activation starts the stopped unit (seen on 2026-12-19); if it does
+   not, run `sudo systemctl start t9a-tutor`. The new app starts once, on the new
+   content. It resets only cards that have stored state.
+6. Render the page images again with `-f`: [step 5 of the setup](#one-time-setup)
+   skips a book when its image count equals its PDF page count.
+
+To roll back: stop the service, activate the old generation, restore the database
+copy and the old content, then start the service.
 
 ## Checks after activation
 

@@ -130,11 +130,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796670290,
-        "narHash": "sha256-5eO6gEpGCwuH4Se0QpsVHX33o1rYo3yt1P0oEDBR/rs=",
+        "lastModified": 1797702324,
+        "narHash": "sha256-pQNRGAcdTPiyu7FooFauIceDqG3j/jlfTU7TSLlCe5g=",
         "ref": "master",
-        "rev": "f0297e989bb818d1255b7a11fe4c9a525b00d8da",
-        "revCount": 113,
+        "rev": "ba530013c9e3715f7aefb7094f317f0fc3ebdceb",
+        "revCount": 206,
         "type": "git",
         "url": "https://github.com/maurerf/learn-t9a"
       },
