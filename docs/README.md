@@ -9,6 +9,7 @@ Read only what the task needs:
 - [Fredy hosting plan](fredy-hosting-plan.md): agreed requirements and design record for the VPS apartment-search service.
 - [Fredy operations](fredy.md): staged first login, DNS, Telegram, dated search investigations and the pagination candidate.
 - [T9A tutor app](t9a-tutor.md): the T9A tutor web app on the VPS: package source, API key, content, activation and checks.
+- [gfh-game](gfh-game.md): the static browser game on the VPS: package source, shared password and checks.
 - [Issue tracker](agents/issue-tracker.md): `gh` conventions and wayfinder map operations for agents.
 - [Domain docs](agents/domain.md): where agent skills find the glossary and record decisions.
 - [Completed checkup archive](archive/01-checkup/README.md): original evidence and its provenance.
