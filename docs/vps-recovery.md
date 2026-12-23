@@ -205,7 +205,8 @@ The declared references are in [Linux users](../modules/nixos-base.nix) and
 with `fdm-login.hash` and `mail-felix.hash` root:root `0600`, one nonempty hash line
 each. `t9a-anthropic-api-key` (root:root `0600`) holds the T9A tutor's Claude API key;
 a lost key is replaced by a new one from the Claude Console
-([setup](t9a-tutor.md#one-time-setup)). Preserve known passwords for continuity; unknown passwords require an approved
+([setup](t9a-tutor.md#one-time-setup)). The shared password hash of gfh-game is in
+`/etc/nginx-passwords/gfh-game`, readable by nginx ([password](gfh-game.md#password)). Preserve known passwords for continuity; unknown passwords require an approved
 rotation and client update. Old Git/store exposure was not erased by moving secrets;
 rotation completion is not established by the archive.
 

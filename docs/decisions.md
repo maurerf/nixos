@@ -137,6 +137,8 @@
   `ci/learn-t9a-stub`, since GitHub Actions cannot fetch the private repo and gets
   no token for it (decided 2026-11-19). CI therefore never builds the real app; it
   is built locally before each VPS activation. [Package source](t9a-tutor.md#source-of-the-package).
+- The private `gfh-game` input follows the same two rules. Its site sits behind one
+  shared password, not a login per person (decided 2026-12-22). [gfh-game](gfh-game.md).
 - The operator's ongoing [snapshot and monthly/quarterly maintenance policy](vps-recovery.md#maintenance-and-preparation)
   remains applicable. Legacy entry points were retired with protected recovery copies;
   use [the canonical recovery procedure](vps-recovery.md#retained-legacy-source-recovery).

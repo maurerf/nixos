@@ -32,6 +32,30 @@
         "type": "github"
       }
     },
+    "gfh-game": {
+      "inputs": {
+        "home": [
+          "home"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797984203,
+        "narHash": "sha256-KRkH9gP6Mg5xWZEoBax9Zv+t068CIqZFcn+GYu8urtg=",
+        "ref": "main",
+        "rev": "754b5ae2b5e099333aedde6bc2c03754e6c6c304",
+        "revCount": 34,
+        "type": "git",
+        "url": "https://github.com/maurerf/gfh-game"
+      },
+      "original": {
+        "ref": "main",
+        "type": "git",
+        "url": "https://github.com/maurerf/gfh-game"
+      }
+    },
     "git-hooks": {
       "inputs": {
         "flake-compat": [
@@ -200,6 +224,7 @@
     },
     "root": {
       "inputs": {
+        "gfh-game": "gfh-game",
         "home": "home",
         "home-manager": "home-manager",
         "learn-t9a": "learn-t9a",

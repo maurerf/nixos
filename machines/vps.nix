@@ -6,12 +6,19 @@
       ../modules/nixos-base.nix
       ../modules/fredy.nix
       ../modules/t9a-tutor.nix
+      ../modules/gfh-game.nix
     ];
 
   # T9A tutor web app, see docs/t9a-tutor.md (API key and content are placed by hand first).
   services.t9a-tutor = {
     enable = true;
     package = inputs.learn-t9a.packages.${pkgs.stdenv.hostPlatform.system}.app;
+  };
+
+  # Static browser game behind a shared password, see docs/gfh-game.md (password file is placed by hand).
+  services.gfh-game = {
+    enable = true;
+    package = inputs.gfh-game.packages.${pkgs.stdenv.hostPlatform.system}.site;
   };
 
   networking.hostName = "nixos-vps";

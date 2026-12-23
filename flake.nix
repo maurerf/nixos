@@ -24,9 +24,16 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home.follows = "home";
     };
+
+    # Private repo, fetched like learn-t9a (docs/gfh-game.md).
+    gfh-game = {
+      url = "git+https://github.com/maurerf/gfh-game?ref=main";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home.follows = "home";
+    };
   };
 
-  outputs = inputs @ { self, nixpkgs, home-manager, simple-nixos-mailserver, nix-darwin, learn-t9a, home }:
+  outputs = inputs @ { self, nixpkgs, home-manager, simple-nixos-mailserver, nix-darwin, learn-t9a, home, ... }:
   let
     nixosSystem = "x86_64-linux";
     darwinSystem = "aarch64-darwin";
