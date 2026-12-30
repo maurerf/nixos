@@ -44,12 +44,16 @@
   # access trade-off is recorded in docs/decisions.md.
   hardware.uinput.enable = true;
 
-  # NVIDIA open kernel modules on the default driver branch.
+  # NVIDIA closed kernel module on the default driver branch, on trial: with the
+  # open one, 10 of 24 suspends after about an hour awake hung on the way into
+  # S3. Not proven to be the cause; evidence and end of the trial:
+  # https://github.com/maurerf/nixos/issues/117
   services.xserver.videoDrivers = [ "nvidia" ];
-  hardware.nvidia.open = true;
+  hardware.nvidia.open = false;
   # Keep VRAM across suspend: without it the GPU came back from S3 with lost
-  # memory (Xid 13, failed modeset) and the next suspend hung. With 595 and the
-  # open modules this uses kernel suspend notifiers, not nvidia-sleep.sh.
+  # memory (Xid 13, failed modeset) and the next suspend hung. The closed module
+  # does this through the nvidia-suspend and nvidia-resume services; the open one (595+)
+  # uses kernel suspend notifiers.
   # Suspend only, no hibernation: https://github.com/maurerf/nixos/issues/69
   hardware.nvidia.powerManagement.enable = true;
   # The sleep key (F6 on the Magic Keyboard) suspended through logind on key
